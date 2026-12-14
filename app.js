@@ -36,11 +36,11 @@ const isCrisis = (s) => CRISIS.some((r) => r.test(s));
 /* ---------- shared ---------- */
 function topbar({ title, back, menu, bell, gear, heart } = {}) {
   const left = back
-    ? `<button class="icon-btn" onclick="go('${back}')" aria-label="رجوع">›</button>`
-    : menu ? `<button class="icon-btn" onclick="go('#/profile')" aria-label="القائمة">☰</button>` : "";
+    ? `<button class="icon-btn" onclick="go('${back}')" aria-label="رجوع">${ART.ico.back(18)}</button>`
+    : menu ? `<button class="icon-btn" onclick="go('#/profile')" aria-label="القائمة">${ART.ico.menu(18)}</button>` : "";
   const right = bell
-    ? `<button class="icon-btn" aria-label="تنبيهات">🔔</button>`
-    : gear ? `<button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع">${ST.theme === "dark" ? "☀" : "☾"}</button>` : "";
+    ? `<button class="icon-btn" aria-label="تنبيهات">${ART.ico.bell(18)}</button>`
+    : gear ? `<button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع">${ST.theme === "dark" ? ART.ico.sun(18) : ART.ico.moon(18)}</button>` : "";
   const mid = title
     ? `<div class="title">${esc(title)}${heart ? ' <span style="color:var(--accent)">♥</span>' : ""}</div>`
     : `<div class="title">${esc(t("brand", "ونيس"))} <span style="color:var(--accent)">♥</span></div>`;
@@ -48,7 +48,7 @@ function topbar({ title, back, menu, bell, gear, heart } = {}) {
 }
 
 function nav(active) {
-  const items = [["#/home", "الرئيسية", "⌂"], ["#/chat", "محادثاتي", "💬"], ["#/tips", "نصائح", "💡"], ["#/profile", "الملف", "☺"]];
+  const items = [["#/home", "الرئيسية", ART.ico.home(19)], ["#/chat", "محادثاتي", ART.ico.chat(19)], ["#/tips", "نصائح", ART.ico.bulb(19)], ["#/profile", "الملف", ART.ico.user(19)]];
   return `<nav class="nav"><ul>${items.map(([href, label, ico]) => `<li><a href="${href}" class="${active === href ? "on" : ""}"><span class="ico">${ico}</span><span>${label}</span></a></li>`).join("")}</ul></nav>`;
 }
 
@@ -73,9 +73,9 @@ function onboarding() {
     <h1 class="big" style="margin-top:10px">مرحبًا بيك في ${esc(t("brand", "ونيس"))}</h1>
     <p class="muted" style="margin-top:8px;font-size:15px">مساحة كلام هادية للمراهقين، تسألك وتسمعك من غير حكم.</p>
     <div class="checks" style="text-align:start;margin-top:22px">
-      <div class="check"><span class="mark">✓</span><span>اتكلم بحرية عن مشاعرك</span></div>
-      <div class="check"><span class="mark">✓</span><span>أنشطة تعرّفك على نفسك</span></div>
-      <div class="check"><span class="mark">✓</span><span>حقّق أهدافك خطوة بخطوة</span></div>
+      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>اتكلم بحرية عن مشاعرك</span></div>
+      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>أنشطة تعرّفك على نفسك</span></div>
+      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>حقّق أهدافك خطوة بخطوة</span></div>
     </div>
     <div class="dots"><i class="on"></i><i></i><i></i></div>
     <button class="btn" onclick="startApp()">ابدأ الآن ←</button>
@@ -104,10 +104,10 @@ function home() {
     </div>
     <div class="between" style="margin-top:18px"><h2 style="font-size:16px">خدماتنا</h2><a class="tiny" href="#/tips">الكل</a></div>
     <div class="grid4">
-      <a class="tile" href="#/tips"><span class="ico">💡</span>نصائح نفسية</a>
-      <a class="tile" href="#/progress"><span class="ico">🎯</span>أهدافي</a>
-      <a class="tile" href="#/progress"><span class="ico">📈</span>تقدّمي</a>
-      <a class="tile" href="#/profile"><span class="ico">😊</span>حالتي</a>
+      <a class="tile" href="#/tips"><span class="ico">${ART.ico.bulb(20)}</span>نصائح نفسية</a>
+      <a class="tile" href="#/progress"><span class="ico">${ART.ico.target(20)}</span>أهدافي</a>
+      <a class="tile" href="#/progress"><span class="ico">${ART.ico.chart(20)}</span>تقدّمي</a>
+      <a class="tile" href="#/profile"><span class="ico">${ART.ico.smile(20)}</span>حالتي</a>
     </div>
     <div class="card" style="margin-top:14px;border-color:var(--line-2)">
       <p style="font-size:14px;font-weight:600">لو في خطر دلوقتي</p>
@@ -122,7 +122,7 @@ function chat() {
     <div class="topbar">
       <button class="icon-btn" onclick="go('#/home')" aria-label="رجوع">›</button>
       <div class="hdr-avatar" style="flex:1;justify-content:center"><span class="title">${esc(t("brand", "ونيس"))}</span> <span style="color:var(--accent)">♥</span></div>
-      <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع">${ST.theme === "dark" ? "☀" : "☾"}</button>
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع">${ST.theme === "dark" ? ART.ico.sun(18) : ART.ico.moon(18)}</button>
     </div>
     <div class="card flat" style="padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:10px">
       ${ART.bot(28)}<p class="tiny">الذكاء الاصطناعي مش متوصل في النسخة دي، فمفيش رد من موديل. الكلام بيتحفظ في متصفحك.</p>
@@ -132,9 +132,9 @@ function chat() {
     </div>
     <div style="flex:1"></div>
     <div class="inputbar">
-      <button class="icon-btn" style="width:36px;height:36px" onclick="go('#/session')" aria-label="خيارات">＋</button>
+      <button class="icon-btn" style="width:36px;height:36px" onclick="go('#/session')" aria-label="خيارات">${ART.ico.plus(18)}</button>
       <input id="msg" placeholder="اكتب رسالتك هنا..." onkeydown="if(event.key==='Enter')sendMsg()">
-      <button class="send" onclick="sendMsg()" aria-label="إرسال">➤</button>
+      <button class="send" onclick="sendMsg()" aria-label="إرسال">${ART.ico.send(18)}</button>
     </div>
   </div>${nav("#/chat")}`;
 }
@@ -166,7 +166,7 @@ function progress() {
           ${g.done ? '<span class="tiny" style="color:var(--accent)">تم</span>' : ""}
         </button>`).join("")}
       </div>
-      <button class="btn ghost sm" style="margin-top:12px;width:100%" onclick="addGoal()">＋ إضافة هدف جديد</button>
+      <button class="btn ghost sm" style="margin-top:12px;width:100%" onclick="addGoal()">${ART.ico.plus(16)} إضافة هدف جديد</button>
     </div>
     <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:10px">
       <span style="font-size:20px">⭐</span>
@@ -192,7 +192,7 @@ function tips() {
     </div>
     <h2 style="font-size:16px;margin-top:16px">مواضيع أخرى</h2>
     <div class="list">
-      ${rows.map(([e, label]) => `<a class="listrow" href="#/session"><span class="lead">${e}</span><span style="flex:1">${label}</span><span class="tiny">›</span></a>`).join("")}
+      ${rows.map(([e, label]) => `<a class="listrow" href="#/session"><span class="lead">${e}</span><span style="flex:1">${label}</span><span class="tiny">${ART.ico.back(16)}</span></a>`).join("")}
     </div>
   </div>${nav("#/tips")}`;
 }
@@ -211,9 +211,9 @@ function session() {
       ${["الدراسة", "المستقبل", "العلاقات", "أخرى"].map((c) => `<button class="chip" onclick="pickTopic('${c}')">${c}</button>`).join("")}
     </div>
     <div class="inputbar" style="position:static;margin-bottom:12px">
-      <button class="icon-btn" style="width:36px;height:36px" onclick="go('#/chat')" aria-label="رجوع">＋</button>
+      <button class="icon-btn" style="width:36px;height:36px" onclick="go('#/chat')" aria-label="رجوع">${ART.ico.plus(18)}</button>
       <input id="msg2" placeholder="اكتب ردك..." onkeydown="if(event.key==='Enter')sendFromSession()">
-      <button class="send" onclick="sendFromSession()" aria-label="إرسال">➤</button>
+      <button class="send" onclick="sendFromSession()" aria-label="إرسال">${ART.ico.send(18)}</button>
     </div>
   </div>${nav("#/chat")}`;
 }
@@ -237,7 +237,7 @@ function profile() {
       <div class="between"><h2 style="font-size:15px">رحلتك النفسية</h2><span class="tiny" style="color:var(--accent)">↑ تحسن كبير</span></div>
       <div class="chart">${u.moodHistory.map((v) => `<i style="height:${Math.round((v / max) * 100)}%"></i>`).join("")}</div>
     </div>
-    <button class="signout" onclick="signOut()"><span>تسجيل الخروج</span><span>↩</span></button>
+    <button class="signout" onclick="signOut()"><span>تسجيل الخروج</span>${ART.ico.logout(18)}</button>
     <p class="tiny" style="text-align:center;margin-top:14px">ونيس اسم مبدئي · نسخة تجريبية بحسابات خيالية</p>
   </div>${nav("#/profile")}`;
 }
