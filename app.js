@@ -26,7 +26,16 @@ function seed() {
     },
   };
 }
-let ST = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { return seed(); } })();
+let ST = (() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved) return saved;
+  } catch {}
+  const fresh = seed();
+  const pref = localStorage.getItem(KEY + "_theme");
+  if (pref === "light" || pref === "dark") fresh.theme = pref;
+  return fresh;
+})();
 const save = () => localStorage.setItem(KEY, JSON.stringify(ST));
 const user = () => ST.user;
 
