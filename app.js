@@ -8,15 +8,31 @@ const now = () => new Date().toISOString();
 
 const MOODS = [["low", "😢", "حزين"], ["anxious", "😰", "قلق"], ["ok", "🙂", "عادي"], ["good", "😄", "جيد"], ["great", "😎", "ممتاز"]];
 
+// خمس مجالات للأهداف، بنفس الترتيب واللون في كل شاشة.
+const CATS = [
+  { id: "comfort", label: "راحتي", icon: "heart" },
+  { id: "success", label: "موفقتي", icon: "target" },
+  { id: "growth", label: "وعي ذاتي وتطويري", icon: "bulb" },
+  { id: "friends", label: "علاقاتي وصحابي", icon: "users" },
+  { id: "crisis", label: "أزمة نفسية", icon: "shield" },
+];
+const catOf = (id) => CATS.find((c) => c.id === id) || null;
+const catVar = (id) => "var(--cat-" + (id || "comfort") + ")";
+const catChip = (id) => {
+  const c = catOf(id);
+  if (!c) return "";
+  return `<span class="cat-chip" style="--cat:${catVar(id)}">${ART.ico[c.icon](12)}${esc(c.label)}</span>`;
+};
+
 function seed() {
   return {
     theme: "dark", lang: "ar", onboarded: false, session: null,
     user: {
       name: "محمد", mood: null, streak: 7, sessions: 12,
       goals: [
-        { id: uid(), title: "تحسين المزاج", done: true },
-        { id: uid(), title: "تقليل التوتر والقلق", done: true },
-        { id: uid(), title: "النوم بشكل أفضل", done: false },
+        { id: uid(), title: "تحسين المزاج", cat: "comfort", done: true },
+        { id: uid(), title: "تقليل التوتر والقلق", cat: "growth", done: true },
+        { id: uid(), title: "النوم بشكل أفضل", cat: "comfort", done: false },
       ],
       chat: [
         { role: "them", text: "مرحبًا محمد 👋 كيف حالك اليوم؟" },
@@ -178,7 +194,7 @@ function progress() {
         ${u.goals.length === 0 ? `<p class="tiny">لسه مفيش أهداف. أضف أول هدف وهتلاقي التقدّم بيتحسب لوحده.</p>` : ""}
         ${u.goals.map((g) => `<button class="listrow" onclick="toggleGoal('${g.id}')" style="width:100%">
           <span class="lead">${g.done ? "✓" : "○"}</span>
-          <span style="flex:1;text-align:start;${g.done ? "opacity:.75" : ""}">${esc(g.title)}</span>
+          <span style="flex:1;text-align:start;${g.done ? "opacity:.75" : ""}">${esc(g.title)}${g.cat ? `<span style="display:block;margin-top:4px">${catChip(g.cat)}</span>` : ""}</span>
           ${g.done ? '<span class="tiny" style="color:var(--accent)">تم</span>' : ""}
         </button>`).join("")}
       </div>
@@ -192,12 +208,7 @@ function progress() {
 }
 
 function tips() {
-  const rows = [
-    [ART.ico.heart(18), "إدارة القلق والتوتر"],
-    [ART.ico.target(18), "بناء الثقة بالنفس"],
-    [ART.ico.moon(18), "النوم بشكل أفضل"],
-    [ART.ico.bulb(18), "التركيز في الدراسة"],
-  ];
+  const rows = CATS.map((c) => [ART.ico[c.icon](18), c.label, c.id, catVar(c.id)]);
   return `<div class="screen">
     ${topbar({ title: "نصائح نفسية", back: "#/home", gear: true })}
     <div class="card" style="text-align:center">
@@ -208,7 +219,7 @@ function tips() {
     </div>
     <h2 style="font-size:16px;margin-top:16px">مواضيع أخرى</h2>
     <div class="list">
-      ${rows.map(([e, label]) => `<a class="listrow" href="#/session"><span class="lead">${e}</span><span style="flex:1">${label}</span><span class="tiny">${ART.ico.back(16)}</span></a>`).join("")}
+      ${rows.map(([e, label, id, col]) => `<a class="listrow" href="#/session" style="--cat:${col}"><span class="lead" style="color:${col}">${e}</span><span style="flex:1">${esc(label)}</span><span class="tiny">${ART.ico.back(16)}</span></a>`).join("")}
     </div>
   </div>${nav("#/tips")}`;
 }
@@ -261,7 +272,41 @@ function profile() {
 /* ---------- actions ---------- */
 function setMood(k) { user().mood = k; user().moodHistory.push(MOODS.findIndex((m) => m[0] === k) + 1); save(); render(); }
 function toggleGoal(id) { const g = user().goals.find((x) => x.id === id); g.done = !g.done; save(); render(); }
-function addGoal() { const title = prompt("اسم الهدف الجديد:"); if (!title) return; user().goals.push({ id: uid(), title, done: false }); save(); render(); }
+function addGoal() {
+  const host = document.createElement("div");
+  host.className = "sheet-wrap";
+  host.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="هدف جديد">
+    <h2 style="font-size:17px">هدف جديد</h2>
+    <p class="tiny" style="margin-top:4px">اختار المجال الأول، وبعدين اكتب الهدف.</p>
+    <div class="cat-pick" id="goalCats">
+      ${CATS.map((c, i) => `<button type="button" data-cat="${c.id}" style="--cat:${catVar(c.id)}" aria-pressed="${i === 0 ? "true" : "false"}">${ART.ico[c.icon](14)}${esc(c.label)}</button>`).join("")}
+    </div>
+    <input class="input" id="goalTitle" placeholder="اسم الهدف" style="margin-top:12px" />
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn sm" style="flex:1" id="goalSave">احفظ</button>
+      <button class="btn ghost sm" id="goalCancel">إلغاء</button>
+    </div>
+  </div>`;
+  document.body.appendChild(host);
+  let picked = CATS[0].id;
+  host.querySelectorAll("#goalCats button").forEach((b) => {
+    b.onclick = () => {
+      picked = b.dataset.cat;
+      host.querySelectorAll("#goalCats button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    };
+  });
+  const close = () => host.remove();
+  host.querySelector("#goalCancel").onclick = close;
+  host.onclick = (e) => { if (e.target === host) close(); };
+  host.querySelector("#goalSave").onclick = () => {
+    const el = host.querySelector("#goalTitle");
+    const title = (el.value || "").trim();
+    if (!title) { el.focus(); return; }
+    user().goals.push({ id: uid(), title, cat: picked, done: false });
+    save(); close(); render();
+  };
+  setTimeout(() => host.querySelector("#goalTitle").focus(), 40);
+}
 function toggleTheme() { ST.theme = ST.theme === "dark" ? "light" : "dark"; save(); render(); }
 function startApp() { ST.onboarded = true; save(); go("#/home"); }
 function signOut() { ST.onboarded = false; save(); go("#/splash"); }
