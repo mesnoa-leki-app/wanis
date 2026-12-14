@@ -92,7 +92,7 @@ function home() {
       <h2 style="font-size:16px">كيف تشعر اليوم؟</h2>
       <p class="tiny" style="margin-top:2px">اختر ما يعبّر عن حالتك الحالية</p>
       <div class="moods">
-        ${MOODS.map(([k, e, label]) => `<button class="mood ${u.mood === k ? "on" : ""}" onclick="setMood('${k}')"><span class="e">${e}</span><span>${label}</span></button>`).join("")}
+        ${MOODS.map(([k, e, label]) => `<button class="mood ${u.mood === k ? "on" : ""}" onclick="setMood('${k}')"><span class="e">${ART.face(k, 34)}</span><span>${label}</span></button>`).join("")}
       </div>
     </div>
     <div class="card" style="margin-top:12px;display:flex;align-items:center;gap:12px">

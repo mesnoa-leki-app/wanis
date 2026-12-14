@@ -128,3 +128,15 @@ ART.ico = {
   check: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`,
   logout: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h9"/></svg>`,
 };
+ART.face = (kind, s = 34) => {
+  const fills = { low: "#f7c948", anxious: "#f7c948", ok: "#f7c948", good: "#f7c948", great: "#f7c948" };
+  const eye = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="2.4" fill="#2a2418"/>`;
+  const feats = {
+    low: `${eye(15, 20)}${eye(25, 20)}<path d="M16 30c3-3 6-3 9 0" stroke="#2a2418" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M11 15c2-2 4-2 6 0M23 15c2-2 4-2 6 0" stroke="#2a2418" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    anxious: `${eye(15, 20)}${eye(25, 20)}<path d="M15 31c4-2 7-2 10 0" stroke="#2a2418" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 14c2-3 5-3 7-1M21 13c2-2 5-2 7 1" stroke="#2a2418" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+    ok: `${eye(15, 20)}${eye(25, 20)}<path d="M16 29h8" stroke="#2a2418" stroke-width="2" stroke-linecap="round"/>`,
+    good: `${eye(15, 20)}${eye(25, 20)}<path d="M15 27c2 4 8 4 10 0" stroke="#2a2418" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+    great: `<path d="M12 21l3-2 3 2M22 21l3-2 3 2" stroke="#2a2418" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M14 27c3 5 9 5 12 0" stroke="#2a2418" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+  };
+  return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${fills[kind] || "#f7c948"}"/>${feats[kind] || feats.ok}</svg>`;
+};
