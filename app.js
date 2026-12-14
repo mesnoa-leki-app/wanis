@@ -160,6 +160,7 @@ function progress() {
     <div class="card" style="margin-top:12px">
       <div class="between"><h2 style="font-size:16px">أهدافك الحالية</h2><span class="tiny">${done}/${u.goals.length}</span></div>
       <div class="list">
+        ${u.goals.length === 0 ? `<p class="tiny">لسه مفيش أهداف. أضف أول هدف وهتلاقي التقدّم بيتحسب لوحده.</p>` : ""}
         ${u.goals.map((g) => `<button class="listrow" onclick="toggleGoal('${g.id}')" style="width:100%">
           <span class="lead">${g.done ? "✓" : "○"}</span>
           <span style="flex:1;text-align:start;${g.done ? "opacity:.75" : ""}">${esc(g.title)}</span>
@@ -177,10 +178,10 @@ function progress() {
 
 function tips() {
   const rows = [
-    ["🧘", "إدارة القلق والتوتر"],
-    ["🛡️", "بناء الثقة بالنفس"],
-    ["😴", "النوم بشكل أفضل"],
-    ["📚", "التركيز في الدراسة"],
+    [ART.ico.heart(18), "إدارة القلق والتوتر"],
+    [ART.ico.target(18), "بناء الثقة بالنفس"],
+    [ART.ico.moon(18), "النوم بشكل أفضل"],
+    [ART.ico.bulb(18), "التركيز في الدراسة"],
   ];
   return `<div class="screen">
     ${topbar({ title: "نصائح نفسية", back: "#/home", gear: true })}
