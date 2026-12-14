@@ -77,20 +77,26 @@ function splash() {
 }
 
 function onboarding() {
+  const slides = [
+    { art: () => ART.boy(220), title: "مرحبًا بيك في " + t("brand", "ونيس"), sub: "مساحة كلام هادية للمراهقين، تسألك وتسمعك من غير حكم.", checks: ["اتكلم بحرية عن مشاعرك", "أنشطة تعرّفك على نفسك", "حقّق أهدافك خطوة بخطوة"] },
+    { art: () => ART.bubbles(210), title: "اتكلم بكل راحة", sub: "محادثة سرية مع ونيس بتفهمك، وبتقدم لك الدعم المناسب في وقتك.", checks: [] },
+    { art: () => ART.podium(210), title: "طوّر نفسك", sub: "أهداف صغيرة، خطوات واضحة، وتقدّم تشوفه قدامك كل أسبوع.", checks: [] },
+  ];
+  const i = Math.min(ST.slide || 0, slides.length - 1);
+  const sl = slides[i];
+  const last = i === slides.length - 1;
   return `<div class="screen full" style="text-align:center;justify-content:center">
-    <div class="hero">${ART.boy(230)}</div>
-    <h1 class="big" style="margin-top:10px">مرحبًا بيك في ${esc(t("brand", "ونيس"))}</h1>
-    <p class="muted" style="margin-top:8px;font-size:15px">مساحة كلام هادية للمراهقين، تسألك وتسمعك من غير حكم.</p>
-    <div class="checks" style="text-align:start;margin-top:22px">
-      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>اتكلم بحرية عن مشاعرك</span></div>
-      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>أنشطة تعرّفك على نفسك</span></div>
-      <div class="check"><span class="mark">${ART.ico.check(13)}</span><span>حقّق أهدافك خطوة بخطوة</span></div>
-    </div>
-    <div class="dots"><i class="on"></i><i></i><i></i></div>
-    <button class="btn" onclick="startApp()">ابدأ الآن ←</button>
+    <div class="hero">${sl.art()}</div>
+    <h1 class="big" style="margin-top:10px">${esc(sl.title)}</h1>
+    <p class="muted" style="margin-top:8px;font-size:15px">${esc(sl.sub)}</p>
+    ${sl.checks.length ? `<div class="checks" style="text-align:start;margin-top:20px">${sl.checks.map((c) => `<div class="check"><span class="mark">${ART.ico.check(13)}</span><span>${esc(c)}</span></div>`).join("")}</div>` : ""}
+    <div class="dots">${slides.map((_, n) => `<i class="${n === i ? "on" : ""}"></i>`).join("")}</div>
+    <button class="btn" onclick="${last ? "startApp()" : "nextSlide()"}">${last ? "ابدأ الآن ←" : "التالي ←"}</button>
     <button class="tiny" style="margin-top:14px" onclick="startApp()">تخطي</button>
   </div>`;
 }
+
+function nextSlide() { ST.slide = Math.min((ST.slide || 0) + 1, 2); save(); render(); }
 
 function home() {
   const u = user();
