@@ -119,6 +119,14 @@ function home() {
   return `<div class="screen">
     ${topbar({ menu: true, bell: true })}
     ${demoStrip()}
+    <div class="greet">
+      <span class="av">${esc((u.name || "و").trim().charAt(0))}</span>
+      <div style="flex:1;min-width:0">
+        <p class="tiny">أهلاً بيك تاني</p>
+        <p style="font-size:15.5px;font-weight:600;margin-top:1px">${esc(u.name || "صاحبي")}</p>
+      </div>
+      <span class="tiny">${u.streak || 0} يوم</span>
+    </div>
     <div class="card">
       <h2 style="font-size:16px">كيف تشعر اليوم؟</h2>
       <p class="tiny" style="margin-top:2px">اختر ما يعبّر عن حالتك الحالية</p>

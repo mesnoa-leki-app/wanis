@@ -142,3 +142,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet-wrap{animation:none}}
 .sheet .input{width:100%;border:1px solid var(--line-2);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px;padding:11px 13px}
 .sheet .input:focus{outline:2px solid var(--focus);outline-offset:1px}
+
+
+/* ---------------------------------------------------------------------------
+   نفس لغة الأشكال اللي في التطبيق الحقيقي: بقعتين ناعمتين ورا كل شاشة،
+   وزوايا موحّدة، وشكل صغير طالع من زاوية كل مربع خدمة.
+   --------------------------------------------------------------------------- */
+:root{--shape-a:color-mix(in srgb,var(--accent) 20%,transparent);--shape-b:rgba(111,214,176,.14)}
+[data-theme="dark"]{--shape-a:rgba(111,162,255,.20);--shape-b:rgba(111,214,176,.12)}
+.shape-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.shape-bg::before,.shape-bg::after{content:"";position:absolute;width:64vw;height:64vw;max-width:420px;max-height:420px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;filter:blur(36px);opacity:.55}
+.shape-bg::before{top:-16vw;inset-inline-end:-18vw;background:radial-gradient(circle at 30% 30%,var(--shape-a),transparent 70%)}
+.shape-bg::after{bottom:3vh;inset-inline-start:-22vw;background:radial-gradient(circle at 60% 40%,var(--shape-b),transparent 70%)}
+.tile{position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;inset-inline-end:-16px;bottom:-20px;width:64px;height:64px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:color-mix(in srgb,var(--accent) 12%,transparent);pointer-events:none}
+.greet{display:flex;align-items:center;gap:12px;border-radius:22px;padding:14px;margin-bottom:12px;border:1px solid var(--line);background:radial-gradient(120% 120% at 90% 0%,color-mix(in srgb,var(--accent) 22%,transparent) 0%,transparent 60%),var(--card);box-shadow:var(--shadow)}
+.greet .av{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#fff;background:linear-gradient(140deg,var(--accent),var(--accent-2));flex-shrink:0}
